@@ -1,0 +1,34 @@
+IT Asset Manager 2.0
+Step 3.13.7 + 3.13.9 + 3.13.10
+Financial Reports, Export Management, Saved Reports & Filters
+
+Included:
+- Financial asset register with purchase cost, salvage value, useful life,
+  estimated accumulated straight-line depreciation and estimated book value.
+- Financial report filters: purchase date range, category, location and status.
+- CSV export for financial reports and a central Export Management page.
+- Saved report filters, per-user ownership, reopen and delete actions.
+- Save-current-filters action added to the existing report pages.
+- Reports dashboard and sidebar navigation updated.
+
+Database migration:
+Import database/migrations/013_step3_13_7_9_10_financial_exports_saved_reports.sql
+once into the existing application database. Do not import schema.sql again.
+
+No audit report has been added. The existing Activity Log module remains unchanged.
+
+Export notes:
+CSV exports are supported and can be opened in Microsoft Excel. Native XLSX
+creation is not included because PhpSpreadsheet is not installed in this project.
+Browser print is available from the Financial Reports page and existing report
+pages where a print action is provided.
+
+Financial note:
+Depreciation is an operational straight-line estimate based on purchase date,
+asset useful life and salvage value. It is not a statutory accounting or tax
+calculation and does not account for disposals, impairment or tax rules.
+
+Validation performed:
+- PHP syntax check across all project PHP files: passed.
+- ZIP integrity check: passed.
+- Database runtime/XAMPP verification: not performed in this environment.

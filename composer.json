@@ -1,0 +1,21 @@
+{
+  "name": "internal/it-asset-manager",
+  "description": "Internal IT asset management application",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*",
+    "endroid/qr-code": "^5.1",
+    "picqer/php-barcode-generator": "^2.4"
+  },
+  "suggest": {
+    "phpoffice/phpspreadsheet": "XLSX report exports"
+  },
+  "autoload": {
+    "files": [
+      "app/Core/helpers.php"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+<section class="panel access-denied"><div class="access-denied-icon"><i class="bi bi-shield-lock"></i></div><h1>Access denied</h1><p>Your account does not have permission to access this page or perform this action.</p><a class="btn btn-primary" href="dashboard.php">Return to dashboard</a></section>

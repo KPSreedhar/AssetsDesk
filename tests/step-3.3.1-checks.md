@@ -1,0 +1,11 @@
+# Step 3.3.1 test checklist
+- [ ] IT Admin sees Deactivate on active asset details.
+- [ ] IT Admin must enter a reason.
+- [ ] IT Admin cannot deactivate an asset with an open assignment.
+- [ ] IT Admin can reactivate a deactivated asset.
+- [ ] IT Admin never sees a permanent-delete button.
+- [ ] IT Auditor cannot post lifecycle actions (403/permission denied).
+- [ ] Super Admin can deactivate and reactivate.
+- [ ] Super Admin can request deletion only for a deactivated asset with no assignment, maintenance or activity history.
+- [ ] Lifecycle actions appear in Activity Log and asset-specific activity.
+- [ ] Asset register filters show active/deactivated records correctly.
