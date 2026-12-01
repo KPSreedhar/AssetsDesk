@@ -1,6 +1,6 @@
 # IT Asset Manager 2.0
 
-A new, independent rebuild of the supplied IT Assets Manager. The original ZIP/repository is not modified. This edition uses PHP + MySQL 8 and is designed to run locally first (XAMPP) and later behind the company's internal network.
+A new, independent rebuild of the supplied IT Assets Manager. This edition uses PHP + MySQL 8 and is designed to run locally first (XAMPP)
 
 ## Technology
 - PHP 8.2+ (tested for syntax with PHP 8.4)
