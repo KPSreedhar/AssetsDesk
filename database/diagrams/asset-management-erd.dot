@@ -1,0 +1,28 @@
+digraph AssetERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.85", splines=ortho, fontname="Arial", label="IT Asset Manager 2.0 — Asset-centred database relationships", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="Arial"];
+  edge [color="#64748b", penwidth=1.25, arrowsize=0.75, fontname="Arial", fontsize=9];
+
+  assets [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#1e3a8a" COLSPAN="2"><FONT COLOR="white"><B>ASSETS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD><TD ALIGN="LEFT">BIGINT</TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B> asset_tag</TD><TD ALIGN="LEFT">VARCHAR(80)</TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B> qr_payload</TD><TD ALIGN="LEFT">VARCHAR(255)</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> category_id</TD><TD ALIGN="LEFT">asset_categories.id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> vendor_id / location_id</TD><TD ALIGN="LEFT">optional references</TD></TR><TR><TD ALIGN="LEFT">status / condition_status</TD><TD ALIGN="LEFT">operational state</TD></TR><TR><TD ALIGN="LEFT">purchase_cost / warranty_end</TD><TD ALIGN="LEFT">finance &amp; warranty</TD></TR><TR><TD ALIGN="LEFT"><B>NEW</B> is_active</TD><TD ALIGN="LEFT">active / deactivated</TD></TR><TR><TD ALIGN="LEFT"><B>NEW</B> deactivated_at / by / reason</TD><TD ALIGN="LEFT">deactivation metadata</TD></TR></TABLE> >];
+
+  categories [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>ASSET_CATEGORIES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name, useful_life_months</TD></TR></TABLE> >];
+  vendors [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>VENDORS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name, contact details</TD></TR></TABLE> >];
+  locations [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>LOCATIONS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">name, address</TD></TR></TABLE> >];
+  users [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#7c3aed"><FONT COLOR="white"><B>USERS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">full_name, role_id</TD></TR></TABLE> >];
+  assignments [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>ASSET_ASSIGNMENTS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> asset_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> employee_id</TD></TR><TR><TD ALIGN="LEFT">assigned_at, returned_at</TD></TR></TABLE> >];
+  maintenance [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>ASSET_MAINTENANCE</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> asset_id</TD></TR><TR><TD ALIGN="LEFT">issue, status, repair_cost</TD></TR></TABLE> >];
+  employees [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>EMPLOYEES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT">employee_code, full_name</TD></TR></TABLE> >];
+  poitems [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#0f766e"><FONT COLOR="white"><B>PURCHASE_ORDER_ITEMS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> purchase_order_id</TD></TR><TR><TD ALIGN="LEFT">description, quantity, unit_price</TD></TR></TABLE> >];
+  logs [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#7c3aed"><FONT COLOR="white"><B>ACTIVITY_LOGS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id</TD></TR><TR><TD ALIGN="LEFT">entity_type, entity_id</TD></TR><TR><TD ALIGN="LEFT">before/after JSON, changed_fields</TD></TR></TABLE> >];
+
+  categories -> assets [label="1 to many"];
+  vendors -> assets [label="1 to many"];
+  locations -> assets [label="1 to many"];
+  poitems -> assets [label="0..1 to many"];
+  assets -> assignments [label="1 to many"];
+  employees -> assignments [label="1 to many"];
+  assets -> maintenance [label="1 to many"];
+  users -> assets [label="deactivated_by", style=dashed];
+  users -> logs [label="actor", style=dashed];
+  assets -> logs [label="entity_type='asset'", style=dotted, constraint=false];
+}

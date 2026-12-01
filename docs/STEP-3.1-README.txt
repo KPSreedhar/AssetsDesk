@@ -1,0 +1,47 @@
+IT ASSET MANAGER 2.0 — STEP 3.1 PACKAGE
+=======================================
+
+This is a small, additive update to your existing Step 2 project. It is not a replacement for your whole project folder.
+
+FILES INCLUDED
+--------------
+database/migrations/003_step3_1_asset_lifecycle.sql
+    Adds active/deactivated fields and indexes to the existing assets table;
+    ensures the assets.deactivate permission is assigned to IT Admin and Super Admin;
+    removes assets.delete from IT Admin.
+
+database/diagrams/asset-management-erd.dot
+    Editable Graphviz source for the asset-centred database diagram.
+
+database/diagrams/asset-management-erd.png
+    Visual database relationship diagram.
+
+docs/STEP-3.1-INSTALLATION.md
+    Installation and verification instructions.
+
+docs/ASSET-DATA-MODEL.md
+    Field and relationship reference.
+
+docs/DATABASE.md
+    Updated database guide.
+
+public/assets.php
+    A temporary working landing page so Hardware Assets no longer returns 404.
+    The searchable asset register is implemented in Step 3.2.
+
+public/dashboard.php
+    Removes the duplicate Super Admin permission banner.
+
+INSTALLATION
+------------
+1. Back up it_asset_manager_2_0 using phpMyAdmin Export.
+2. Extract this ZIP.
+3. Copy the included folders/files into your existing
+   C:\xampp\htdocs\IT-Asset-Manager-2.0 folder, preserving the folder structure.
+4. Do NOT overwrite config/database.php. Keep your working local DB password.
+5. In phpMyAdmin, select it_asset_manager_2_0 and import:
+   database/migrations/003_step3_1_asset_lifecycle.sql
+6. Run this migration only once.
+7. Open http://localhost/IT-Asset-Manager-2.0/public/assets.php
+
+No existing table is dropped and no existing asset record is deleted.

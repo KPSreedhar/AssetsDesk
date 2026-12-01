@@ -1,0 +1,65 @@
+digraph ITAM {
+graph [rankdir=LR, splines=ortho, nodesep=0.42, ranksep=0.85, bgcolor="white", pad=0.3, label="IT Asset Manager 2.0 | MySQL Entity Relationship Diagram", labelloc=t, fontsize=20, fontname="Arial"];
+node [shape=box, style="rounded,filled", fillcolor="#F3F6FC", color="#9AAED0", fontname="Arial", fontsize=10, margin="0.12,0.08"];
+edge [color="#7C8DA8", arrowsize=0.7, fontname="Arial", fontsize=8];
+"users" [label="users
+PK id | FK role_id"];
+"roles" [label="roles
+PK id"];
+"permissions" [label="permissions
+PK id"];
+"role_permissions" [label="role_permissions
+PK/FK role_id, permission_id"];
+"employees" [label="employees
+PK id | FK department_id, location_id"];
+"departments" [label="departments
+PK id"];
+"locations" [label="locations
+PK id"];
+"vendors" [label="vendors
+PK id"];
+"asset_categories" [label="asset_categories
+PK id"];
+"purchase_orders" [label="purchase_orders
+PK id | FK vendor_id, created_by"];
+"purchase_order_items" [label="purchase_order_items
+PK id | FK purchase_order_id, category_id"];
+"assets" [label="assets
+PK id | FK category_id, vendor_id, location_id, purchase_order_item_id"];
+"asset_assignments" [label="asset_assignments
+PK id | FK asset_id, employee_id, assigned_by"];
+"asset_maintenance" [label="asset_maintenance
+PK id | FK asset_id, vendor_id"];
+"software_licenses" [label="software_licenses
+PK id | FK vendor_id"];
+"software_allocations" [label="software_allocations
+PK id | FK license_id, employee_id"];
+"activity_logs" [label="activity_logs
+PK id | FK user_id"];
+"notifications" [label="notifications
+PK id | FK user_id"];
+"import_batches" [label="import_batches
+PK id | FK user_id"];
+"roles" -> "users" [label="1 : N"];
+"roles" -> "role_permissions" [label="1 : N"];
+"permissions" -> "role_permissions" [label="1 : N"];
+"departments" -> "employees" [label="1 : N"];
+"locations" -> "employees" [label="1 : N"];
+"locations" -> "assets" [label="1 : N"];
+"vendors" -> "purchase_orders" [label="1 : N"];
+"vendors" -> "assets" [label="1 : N"];
+"vendors" -> "asset_maintenance" [label="1 : N"];
+"vendors" -> "software_licenses" [label="1 : N"];
+"asset_categories" -> "assets" [label="1 : N"];
+"asset_categories" -> "purchase_order_items" [label="1 : N"];
+"purchase_orders" -> "purchase_order_items" [label="1 : N"];
+"purchase_order_items" -> "assets" [label="1 : N"];
+"assets" -> "asset_assignments" [label="1 : N"];
+"employees" -> "asset_assignments" [label="1 : N"];
+"assets" -> "asset_maintenance" [label="1 : N"];
+"software_licenses" -> "software_allocations" [label="1 : N"];
+"employees" -> "software_allocations" [label="1 : N"];
+"users" -> "activity_logs" [label="1 : N"];
+"users" -> "notifications" [label="1 : N"];
+"users" -> "import_batches" [label="1 : N"];
+}
