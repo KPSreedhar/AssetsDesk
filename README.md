@@ -1,49 +1,61 @@
-# IT Asset Manager 2.0
+# AssetsDesk – IT Asset Management System
 
-A new, independent rebuild of the supplied IT Assets Manager. This edition uses PHP + MySQL 8 and is designed to run locally first (XAMPP)
+**AssetsDesk** is a web-based IT Asset Management System designed to simplify and centralize an organization's IT asset lifecycle management. It helps IT administrators manage hardware assets, employee assignments, procurement, maintenance, software licences, and asset-related reports through a centralized platform.
 
-## Technology
-- PHP 8.2+ (tested for syntax with PHP 8.4)
-- MySQL 8.0.16+ / phpMyAdmin
-- PDO with native prepared statements
-- Bootstrap 5.3, Bootstrap Icons, custom responsive CSS
-- MVC-inspired structure, server-rendered pages
+### 🎯 Purpose
 
-## Current build status
-This is the **Phase 1 foundation build**, not a claim that every planned workflow is already implemented. It includes the new relational schema, role/permission seed data, secure login foundation, session/CSRF helpers, audit-log service, dashboard with live database metrics, activity-log page, initial responsive UI, straight-line depreciation helper, and database ER diagram. Remaining feature modules are listed in `docs/ROADMAP.md` and must be implemented and tested before production use.
+Managing IT assets manually using spreadsheets can become difficult as an organization grows. Tracking asset availability, employee assignments, purchase details, maintenance records, software licences, and asset history requires significant time and effort.
 
-## Local setup (XAMPP)
-1. Install PHP 8.2+ and MySQL 8.0.16+ (XAMPP's bundled MariaDB may not support every MySQL 8 collation/feature; use a compatible MySQL 8 server for the supplied schema).
-2. Copy this folder to `C:\xampp\htdocs\IT-Asset-Manager-2.0`.
-3. Start Apache and MySQL.
-4. Open phpMyAdmin, create database `it_asset_manager_2_0`, select it, then import `database/schema.sql`. The schema file creates `it_asset_manager` by default. For your existing `it_asset_manager_2_0` database, remove/comment the `CREATE DATABASE` and `USE it_asset_manager` lines before importing, or use the migration already applied to that database. Do not import the full schema again if tables already exist.
-5. Set database credentials using environment variables (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`). For a simple local setup, edit `config/database.php` or set variables in the Apache environment. Never commit real credentials.
-6. From the project root, create the first admin using CLI: `php bin/create-admin.php`. Use a unique password of at least 12 characters.
-7. Open `http://localhost/IT-Asset-Manager-2.0/public/`.
+AssetsDesk addresses these challenges by providing a centralized system that improves visibility, accountability, tracking, and operational efficiency.
 
-For the PHP built-in server: from the project root run `php -S 127.0.0.1:8000 -t public`, then visit `http://127.0.0.1:8000`.
+### ✨ Key Features
 
-## Database files
-- `database/schema.sql`: complete initial MySQL schema.
-- `database/diagrams/itam-erd.png`: visual ER diagram.
-- `database/diagrams/itam-erd.dot`: editable Graphviz source.
-- `docs/DATABASE.md`: table-by-table explanation and relationship notes.
+- **Dashboard:** Overview of assets, employees, assignments, availability, and important statistics.
+- **Asset Management:** Maintain asset details, categories, specifications, purchase information, and lifecycle records.
+- **Employee Management:** Maintain employee information and track their assigned assets.
+- **Assignment & Return Management:** Record asset allocations, returns, handover conditions, remarks, and complete assignment history.
+- **Bulk Import:** Import employee and asset records using Excel/CSV files.
+- **Vendor Management:** Maintain vendor information and procurement-related details.
+- **Purchase Order Management:** Track purchase orders and their approval status.
+- **Goods Receiving:** Record and manage received assets against purchase orders.
+- **Maintenance Management:** Track maintenance requests, repairs, service providers, and maintenance history.
+- **Software Licence Management:** Manage licence information, allocations, releases, renewals, and expiry tracking.
+- **Reports & Analytics:** Generate reports covering assets, employees, procurement, maintenance, licences, and financial information.
+- **User Management:** Manage system users, roles, and permissions.
+- **Activity Log:** Track important system activities for accountability.
+- **Responsive Interface:** User-friendly interface with light and dark themes.
 
-## Security notes
-- Use HTTPS before LAN deployment; keep the app behind the corporate firewall/VPN.
-- Set a strong unique admin password; do not use the old application's default credentials.
-- Restrict access to `storage/`, `config/`, `database/`, `bin/`, and source directories at the web-server level. Only `public/` should be the document root.
-- Configure backups and test restores before loading company data.
-- Audit records are application-level records. Ensure every future create/update/delete workflow calls `audit()` in the same database transaction as its business change.
-- This starter does not yet implement email delivery, scheduled warranty jobs, QR camera scanning, complete CRUD screens, or full import/export. See roadmap.
+### 🏢 Real-World Use Cases
 
-## Project layout
-`app/` core helpers and business services; `config/` connection; `database/` schema and ERD; `public/` web entry points/static assets; `resources/views/` layouts; `bin/` CLI utilities; `docs/` design notes.
+AssetsDesk can be used by an organization's IT department to:
 
+1. Maintain a centralized inventory of company-owned IT equipment.
+2. Identify available, assigned, inactive, and under-maintenance assets.
+3. Track which employee is using a particular laptop or other IT equipment.
+4. Maintain complete asset assignment and return histories.
+5. Monitor procurement activities and received equipment.
+6. Track hardware repairs, servicing, and maintenance expenses.
+7. Monitor software licence allocation and renewal dates.
+8. Generate management reports for IT inventory and operational planning.
+9. Control access through role-based permissions.
+10. Improve accountability throughout the asset lifecycle.
 
-## Step 2 update
-See `docs/STEP-2-INSTALLATION.md` for the authentication, theme and permission update.
+### 🛠️ Technology Stack
 
+- **Frontend:** HTML, CSS, JavaScript, Bootstrap
+- **Backend:** PHP
+- **Database:** MySQL
+- **Local Development Environment:** XAMPP
+- **Development Tools:** Visual Studio Code, Composer, phpMyAdmin, Git
 
-## Step 2 update
-See `docs/STEP-2-INSTALLATION.md` for the authentication, theme and permission update.
+### 👥 Intended Users
+
+- IT Administrators
+- IT Asset Managers
+- Procurement Teams
+- HR Teams (for workforce and asset planning)
+- Management
+
+### 💡 Project Goal
+
+To build a practical, centralized IT asset management solution that reduces manual tracking, improves asset visibility, maintains accountability, and supports better IT resource management.
